@@ -1,7 +1,11 @@
-# nw_dw_6830205971
+# **Command Lines**
 
-<<<<<<< HEAD
-# นางสาวสุพิชญา คงโพธิ์น้อย
-=======
-# นางสาวสุพิชญา คงโพธิ์น้อย
->>>>>>> 50d0ed0cda289c2e98eddd14d01639c3331d73d9
+- Create python env. with the name: .venv
+`python -m venv .venv`
+
+``` python
+python -m venv .venv
+pip install -r requirement.txt
+
+print('Hello Worid')
+```
