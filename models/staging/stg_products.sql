@@ -12,4 +12,4 @@ select
     minimum_reorder_quantity,                      
     category,                                       
     attachments
-from {{ source('raw', 'product') }}
+from {{ source('raw', 'products') }}
