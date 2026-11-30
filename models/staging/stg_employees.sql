@@ -11,4 +11,4 @@ select
     country_region,                      
     web_page,                               
     notes           
-from {{ source('raw', 'customer') }}
+from {{ source('raw', 'employees') }}
