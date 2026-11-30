@@ -1,6 +1,6 @@
 select
     id as shipper_id,
-    company,    
+    company,       
     last_name,                   
     first_name,                       
     email_address,                     
@@ -17,4 +17,4 @@ select
     web_page,                               
     notes,                               
     attachments
-from {{ source('raw', 'shippers') }}
+from {{ source('raw', 'shipper') }}
