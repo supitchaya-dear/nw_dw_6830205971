@@ -20,4 +20,4 @@ select distinct
     web_page,                               
     notes,                               
     attachments
-from {{ source('raw', 'customer') }}
+from {{ source('raw', 'customers') }}
