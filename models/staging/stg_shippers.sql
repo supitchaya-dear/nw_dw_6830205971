@@ -17,4 +17,4 @@ select
     web_page,                               
     notes,                               
     attachments
-from {{ source('raw', 'shipper') }}
+from {{ source('raw', 'shippers') }}
