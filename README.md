@@ -18,6 +18,7 @@ print('Hello World')
 select
     id as xxx_id,
 from {{ source('raw', 'xxxs') }}
+
 - python scripts/query.py "DESCRIBE raw.xxxs" # ต้องการหาข้อมูลใส่ใน staging ต่างๆ
 - dbt debug
 - dbt run
@@ -30,7 +31,8 @@ select
     row_number() over (order by customer_id) as customer_key,
     current_timestamp as insertion_timestamp
 from {{ ref('stg_customers') }}
-- - python scripts/query.py "DESCRIBE raw.xxxs" # ต้องการหาข้อมูลใส่ใน staging ต่างๆ
+
+ - python scripts/query.py "DESCRIBE raw.xxxs" # ต้องการหาข้อมูลใส่ใน staging ต่างๆ
 - dbt debug
 - dbt run
 - python scripts/query.py "SELECT table_name, table_type FROM information_schema.tables WHERE table_schema = 'main_warehouse' ORDER BY table_name" # ตรวจสอบว่าที่ run เข้าในฐานข้อมูล warehouse หรือยัง
