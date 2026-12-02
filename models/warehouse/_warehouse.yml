@@ -26,3 +26,17 @@ models:
     columns:
       - name: date_key
         data_tests: [unique, not_null]
+
+  - name: dim_shipper
+    columns:
+      - name: shipper_key
+        data_tests: [unique, not_null]
+      - name: shipper_id
+        data_tests: [unique, not_null]  
+
+  - name: dim_
+    columns:
+      - name: _key
+        data_tests: [unique, not_null]
+      - name: _id
+        data_tests: [unique, not_null]
