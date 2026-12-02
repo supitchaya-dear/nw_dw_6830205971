@@ -21,6 +21,6 @@ supplier as (
     p.minimum_reorder_quantity,
     p.category,                                
     p.attachments,
-    current_timestamp as insertion_timestamp,
-from products p
+    current_timestamp as insertion_timestamp
+from product p
 left join supplier s on s.supplier_id = p.supplier_id
