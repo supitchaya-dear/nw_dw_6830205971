@@ -14,6 +14,7 @@ print('Hello World')
 ```
 
 # ชั้น Staging
+``` python
 select
     id as xxx_id,
 from {{ source('raw', 'xxxs') }}
@@ -21,8 +22,10 @@ from {{ source('raw', 'xxxs') }}
 - dbt debug
 - dbt run
 - python scripts/query.py "SELECT table_name, table_type FROM information_schema.tables WHERE table_schema = 'main_staging' ORDER BY table_name" # ตรวจสอบว่าที่ run เข้าในฐานข้อมูล staging หรือยัง
+```
 
 # ชั้น Warehouse
+``` python
 select
     row_number() over (order by customer_id) as customer_key,
     current_timestamp as insertion_timestamp
@@ -31,3 +34,4 @@ from {{ ref('stg_customers') }}
 - dbt debug
 - dbt run
 - python scripts/query.py "SELECT table_name, table_type FROM information_schema.tables WHERE table_schema = 'main_warehouse' ORDER BY table_name" # ตรวจสอบว่าที่ run เข้าในฐานข้อมูล warehouse หรือยัง
+```
