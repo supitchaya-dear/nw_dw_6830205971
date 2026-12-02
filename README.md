@@ -34,6 +34,6 @@ from {{ ref('stg_customers') }}
 
  - python scripts/query.py "DESCRIBE raw.xxxs" # ต้องการหาข้อมูลใส่ใน staging ต่างๆ
 - dbt debug
-- dbt run
+- dbt run --select dim_xxx
 - python scripts/query.py "SELECT table_name, table_type FROM information_schema.tables WHERE table_schema = 'main_warehouse' ORDER BY table_name" # ตรวจสอบว่าที่ run เข้าในฐานข้อมูล warehouse หรือยัง
 ```
