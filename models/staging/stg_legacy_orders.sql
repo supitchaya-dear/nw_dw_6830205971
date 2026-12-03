@@ -1,4 +1,4 @@
-select
+select distinct
     id as legacy_order_id,                      
     employee_id,                        
     customer_id,                         

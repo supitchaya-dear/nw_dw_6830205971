@@ -1,4 +1,4 @@
-select
+select distinct
     id as supplier_id,
     company as supplier_company,
     city,

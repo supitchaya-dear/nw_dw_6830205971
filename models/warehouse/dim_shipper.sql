@@ -1,5 +1,3 @@
--- มิติบริษัทขนส่ง: 1 แถว = บริษัทขนส่ง 1 ราย + แถว Unknown 1 แถว
-
 with shippers_ranked as (
 
     select

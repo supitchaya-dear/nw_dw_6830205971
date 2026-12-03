@@ -7,6 +7,6 @@ select
     discount,                         
     status_id,                        
     date_allocated,                   
-    purchase_order_id,                
-    inventory_id     
+    purchase_order_id,
+    inventory_id    
 from {{ source('raw', 'legacy_order_details') }}

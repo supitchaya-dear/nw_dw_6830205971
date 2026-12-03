@@ -1,7 +1,7 @@
 select
     row_number() over (order by customer_id) as customer_key,
     customer_id,
-    company,
+    customer_company,
     last_name,
     first_name,
     email_address,

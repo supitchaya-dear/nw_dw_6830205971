@@ -3,7 +3,7 @@
 
 select distinct
     id as customer_id,
-    company,    
+    company as customer_company,   
     last_name,                   
     first_name,                       
     email_address,                     

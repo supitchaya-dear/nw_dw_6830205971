@@ -1,7 +1,7 @@
 select
     row_number() over (order by employee_id) as employee_key,
     employee_id,
-    company,                      
+    employee_company,                      
     last_name,                    
     first_name,                   
     email_address,                

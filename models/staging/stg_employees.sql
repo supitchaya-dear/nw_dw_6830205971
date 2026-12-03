@@ -1,6 +1,6 @@
 select
     id as employee_id,
-    company,                      
+    company as employee_company,            
     last_name,                    
     first_name,                   
     email_address,                

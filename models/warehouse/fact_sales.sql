@@ -1,4 +1,3 @@
--- grain: 1 แถว = สินค้า 1 รายการในใบสั่งซื้อ 1 ใบ
 with order_details as (
     -- รวมรายการสินค้าของ 2 ระบบ (stg_order_details และ stg_legacy_order_details)
     select

@@ -1,4 +1,4 @@
-select
+select distinct
     id as shipper_id,
     company as shipper_company,
     last_name,                   
