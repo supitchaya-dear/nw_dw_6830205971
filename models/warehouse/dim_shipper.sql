@@ -4,7 +4,8 @@ with shippers_ranked as (
 
     select
         row_number() over (order by shipper_id) as shipper_key,
-        company,
+        shipper_id,
+        shipper_company,
         last_name,
         first_name,
         email_address,
@@ -31,7 +32,7 @@ unknown_shipper as (
     select
         0 as shipper_key,
         -1 as shipper_id,
-        'Unknown' as company,
+        'Unknown' as shipper_company,
         null as last_name,
         null as first_name,
         null as email_address,

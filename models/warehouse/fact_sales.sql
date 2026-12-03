@@ -1,56 +1,98 @@
-with orders as (
+-- grain: 1 แถว = สินค้า 1 รายการในใบสั่งซื้อ 1 ใบ
+with order_details as (
+    -- รวมรายการสินค้าของ 2 ระบบ (stg_order_details และ stg_legacy_order_details)
+    select
+        'current' as source_system,
+        order_id,                         
+        product_id,                       
+        quantity,                         
+        unit_price,                       
+        discount,                         
+        status_id,                        
+        date_allocated,                   
+        purchase_order_id,                
+        inventory_id     
+    from {{ ref('stg_order_details') }}
+
+    union all
+
+    select
+        'legacy' as source_system,
+        order_id,
+        product_id,
+        quantity,
+        unit_price,
+        discount,
+        status_id,
+        date_allocated,
+        purchase_order_id,
+        inventory_id
+    from {{ ref('stg_legacy_order_details') }}
+),
+
+orders as (
+    -- รวมหัวใบสั่งซื้อของ 2 ระบบ (stg_orders และ stg_legacy_orders)
     select
         'current' as source_system,
         order_id,
-        employee_id,
         customer_id,
+        employee_id,
+        shipper_id,
         strptime(order_date, '%m/%d/%Y %H:%M:%S')::date as order_date,
         strptime(shipped_date, '%m/%d/%Y %H:%M:%S')::date as shipped_date,
-        shipper_id,
         strptime(paid_date, '%m/%d/%Y %H:%M:%S')::date as paid_date
     from {{ ref('stg_orders') }}
+
     union all
+
     select
         'legacy' as source_system,
         legacy_order_id as order_id,
-        employee_id,
         customer_id,
+        employee_id,
+        shipper_id,
         cast(order_date as date) as order_date,
         cast(shipped_date as date) as shipped_date,
-        shipper_id,
         cast(paid_date as date) as paid_date
     from {{ ref('stg_legacy_orders') }}
-),
-
-details as (
-    select 'current' as source_system, * from {{ ref('stg_order_details') }}
-    union all
-    select 'legacy' as source_system, * from {{ ref('stg_legacy_order_details') }}
 )
 
 select
-    d.source_system,
-    d.order_id,
-    dt.date_key as order_date_key,
-    c.customer_key,
-    e.employee_key,
-    p.product_key,
-    coalesce(s.shipper_key, 0) as shipper_key,
-    d.quantity,
-    d.unit_price,
-    d.discount,
-    d.quantity * d.unit_price * (1 - d.discount) as net_amount,
-    d.status_id,
-    d.date_allocated,
-    d.purchase_order_id,
-    d.inventory_id,
+    -- คีย์ไป dimension (5 คอลัมน์)
+    cast(strftime(o.order_date, '%Y%m%d') as integer) as order_date_key,
+    dc.customer_key,
+    de.employee_key,
+    dp.product_key,
+    coalesce(ds.shipper_key, 0) as shipper_key,
+
+    -- degenerate dimension (2 คอลัมน์)
+    od.source_system,
+    od.order_id,
+
+    -- ตัววัด (4 คอลัมน์)
+    od.quantity,
+    od.unit_price,
+    od.discount,
+    od.quantity * od.unit_price * (1 - od.discount) as net_amount,
+
+    -- รายละเอียดอื่น (7 คอลัมน์)
+    od.status_id,
+    od.date_allocated,
+    od.purchase_order_id,
+    od.inventory_id,
     o.shipped_date,
     o.paid_date,
     current_timestamp as insertion_timestamp
-from details as d
-join orders as o using (source_system, order_id)
-join {{ ref('dim_date') }} as dt on o.order_date = dt.full_date
-join {{ ref('dim_customer') }} as c on o.customer_id = c.customer_id
-join {{ ref('dim_employee') }} as e on o.employee_id = e.employee_id
-join {{ ref('dim_product') }} as p on d.product_id = p.product_id
-left join {{ ref('dim_shipper') }} as s on o.shipper_id = s.shipper_id
+
+from order_details od
+join orders o
+    on od.source_system = o.source_system
+    and od.order_id = o.order_id
+join {{ ref('dim_customer') }} dc
+    on o.customer_id = dc.customer_id
+join {{ ref('dim_employee') }} de
+    on o.employee_id = de.employee_id
+join {{ ref('dim_product') }} dp
+    on od.product_id = dp.product_id
+left join {{ ref('dim_shipper') }} ds
+    on o.shipper_id = ds.shipper_id

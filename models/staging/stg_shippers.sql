@@ -1,6 +1,6 @@
 select
     id as shipper_id,
-    company,       
+    company as shipper_company,
     last_name,                   
     first_name,                       
     email_address,                     
