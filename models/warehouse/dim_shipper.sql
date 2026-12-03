@@ -1,8 +1,9 @@
+-- มิติบริษัทขนส่ง: 1 แถว = บริษัทขนส่ง 1 ราย + แถว Unknown 1 แถว
+
 with shippers_ranked as (
 
     select
         row_number() over (order by shipper_id) as shipper_key,
-        shipper_id,
         company,
         last_name,
         first_name,
