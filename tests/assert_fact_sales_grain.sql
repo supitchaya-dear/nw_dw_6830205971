@@ -1,5 +1,3 @@
---
-
 select
     source_system,
     order_id,
