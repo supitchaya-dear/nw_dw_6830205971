@@ -40,8 +40,6 @@ from {{ ref('stg_xxxs') }}
 # **อย่าลืมเพิ่มค่าข้อมูลใน _warehouse.yml**
 ```
 
-``` python
 dbt debug
 dbt run
 dbt test
-```
