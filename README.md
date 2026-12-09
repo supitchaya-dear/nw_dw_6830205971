@@ -39,3 +39,9 @@ from {{ ref('stg_xxxs') }}
 - python scripts/query.py "SELECT table_name, table_type FROM information_schema.tables WHERE table_schema = 'main_warehouse' ORDER BY table_name" # ตรวจสอบว่าที่ run เข้าในฐานข้อมูล warehouse หรือยัง
 # **อย่าลืมเพิ่มค่าข้อมูลใน _warehouse.yml**
 ```
+
+``` python
+dbt debug
+dbt run
+dbt test
+```
